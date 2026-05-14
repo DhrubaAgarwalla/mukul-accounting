@@ -1,0 +1,4 @@
+2026/05/14-21:07:54.314 5864 Reusing MANIFEST C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\Storage\ext\ihmafllikibpmigkcoadcmckbfhibefp\def\Local Storage\leveldb/MANIFEST-000001
+2026/05/14-21:07:54.318 5864 Recovering log #3
+2026/05/14-21:07:54.318 5864 (ignoring error) C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\Storage\ext\ihmafllikibpmigkcoadcmckbfhibefp\def\Local Storage\leveldb/000003.log: dropping 64 bytes; Corruption: checksum mismatch
+2026/05/14-21:07:54.326 5864 Reusing old log C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\Storage\ext\ihmafllikibpmigkcoadcmckbfhibefp\def\Local Storage\leveldb/000003.log 

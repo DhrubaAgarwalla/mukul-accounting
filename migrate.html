@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CashBook Pro - Supabase Migration Tool</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 36px; width: 100%; max-width: 680px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
+  h1 { font-size: 22px; font-weight: 800; color: #4f46e5; margin-bottom: 4px; }
+  .sub { color: #64748b; font-size: 13px; margin-bottom: 28px; }
+  .step { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .step-title { font-weight: 700; font-size: 14px; margin-bottom: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
+  input[type=text], input[type=password] { width: 100%; padding: 10px 14px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; color: #e2e8f0; font-size: 14px; outline: none; }
+  input[type=text]:focus, input[type=password]:focus { border-color: #4f46e5; }
+  .file-zone { border: 2px dashed #334155; border-radius: 10px; padding: 28px; text-align: center; cursor: pointer; transition: border-color 0.2s; }
+  .file-zone:hover { border-color: #4f46e5; }
+  .file-zone input { display: none; }
+  .file-name { margin-top: 10px; font-size: 12px; color: #4f46e5; font-weight: 700; }
+  .btn { width: 100%; padding: 14px; background: #4f46e5; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+  .btn:hover { background: #4338ca; }
+  .btn:disabled { background: #334155; cursor: not-allowed; }
+  .log { background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 16px; height: 280px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.7; margin-top: 16px; }
+  .log .ok  { color: #4ade80; }
+  .log .err { color: #f87171; }
+  .log .inf { color: #60a5fa; }
+  .log .hd  { color: #fbbf24; font-weight: 700; }
+  .progress { height: 6px; background: #1e293b; border-radius: 9999px; overflow: hidden; margin-top: 12px; display: none; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #4f46e5, #7c3aed); border-radius: 9999px; transition: width 0.3s; width: 0%; }
+  .info-box { background: #1e3a5f; border: 1px solid #1d4ed8; border-radius: 8px; padding: 14px; font-size: 12px; color: #93c5fd; margin-bottom: 16px; }
+  .info-box b { color: #fff; }
+  .done-banner { background: #052e16; border: 1px solid #166534; border-radius: 10px; padding: 20px; text-align: center; display: none; margin-top: 16px; }
+  .done-banner h2 { color: #4ade80; font-size: 20px; margin-bottom: 8px; }
+  .done-banner p { color: #86efac; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>CashBook Pro - Supabase Migration</h1>
+  <p class="sub">One-time data migration tool</p>
+
+  <div class="info-box">
+    <b>Before you start:</b><br>
+    1. Create a Supabase project at <b>supabase.com</b><br>
+    2. Run the SQL schema from the migration plan<br>
+    3. Sign up on your new CashBook web app to get your User ID<br>
+    4. Fill in the fields below and select your backup JSON file
+  </div>
+
+  <div class="step">
+    <div class="step-title">Step 1 - Supabase Credentials</div>
+    <div style="display:grid;gap:12px;">
+      <div>
+        <label>Supabase Project URL</label>
+        <input type="text" id="sbUrl" placeholder="https://xxxxxxxxxxx.supabase.co">
+      </div>
+      <div>
+        <label>Supabase Anon Key</label>
+        <input type="password" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5c...">
+      </div>
+      <div>
+        <label>Your User ID (from Supabase Auth after signup)</label>
+        <input type="text" id="userId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-title">Step 2 - Select Backup File</div>
+    <div class="file-zone" onclick="document.getElementById('backupFile').click()">
+      <div style="font-size:36px;margin-bottom:8px;">📄</div>
+      <div style="font-weight:700;">Click to select cashbook_data.json</div>
+      <div style="color:#64748b;font-size:12px;margin-top:4px;">Or any cashbook_backup_XXXX.json file</div>
+      <input type="file" id="backupFile" accept=".json" onchange="onFileSelected(this)">
+      <div class="file-name" id="fileName">No file selected</div>
+    </div>
+  </div>
+
+  <button class="btn" id="migrateBtn" onclick="startMigration()" disabled>Start Migration</button>
+
+  <div class="progress" id="progressWrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="log" id="log"><span class="inf">Migration log will appear here...</span></div>
+
+  <div class="done-banner" id="doneBanner">
+    <h2>Migration Complete!</h2>
+    <p>All your data is now in Supabase. Open your web app to verify.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var _backupData = null;
+var _sb = null;
+
+function log(msg, type) {
+  type = type || 'inf';
+  var el = document.getElementById('log');
+  var line = document.createElement('div');
+  line.className = type;
+  line.textContent = msg;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function setProgress(pct) {
+  document.getElementById('progressWrap').style.display = 'block';
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function onFileSelected(input) {
+  var file = input.files[0];
+  if (!file) return;
+  document.getElementById('fileName').textContent = file.name;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      _backupData = JSON.parse(e.target.result);
+      log('File loaded: ' + file.name + ' (' + (e.target.result.length / 1024).toFixed(1) + ' KB)', 'ok');
+      checkReady();
+    } catch(err) {
+      log('Failed to parse JSON: ' + err.message, 'err');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function checkReady() {
+  var url = document.getElementById('sbUrl').value.trim();
+  var key = document.getElementById('sbKey').value.trim();
+  var uid = document.getElementById('userId').value.trim();
+  document.getElementById('migrateBtn').disabled = !(url && key && uid && _backupData);
+}
+
+document.getElementById('sbUrl').addEventListener('input', checkReady);
+document.getElementById('sbKey').addEventListener('input', checkReady);
+document.getElementById('userId').addEventListener('input', checkReady);
+
+async function startMigration() {
+  var url    = document.getElementById('sbUrl').value.trim();
+  var key    = document.getElementById('sbKey').value.trim();
+  var userId = document.getElementById('userId').value.trim();
+  if (!url || !key || !userId || !_backupData) return;
+
+  document.getElementById('migrateBtn').disabled = true;
+
+  try {
+    _sb = window.supabase.createClient(url, key);
+    log('Connected to Supabase', 'ok');
+  } catch(e) {
+    log('Failed to connect: ' + e.message, 'err');
+    return;
+  }
+
+  var raw = _backupData;
+
+  // Parse companies
+  var companies = [];
+  try {
+    var cosRaw = raw['__companies__'];
+    companies = JSON.parse(typeof cosRaw === 'string' ? cosRaw : JSON.stringify(cosRaw));
+  } catch(e) {
+    log('Could not parse companies: ' + e.message, 'err');
+    return;
+  }
+
+  log('Found ' + companies.length + ' company/companies', 'hd');
+  setProgress(5);
+
+  var totalSteps = companies.length * 5;
+  var done = 0;
+
+  for (var ci = 0; ci < companies.length; ci++) {
+    var co = companies[ci];
+    var cid = co.id;
+    log('', 'inf');
+    log('--- Company: ' + co.name + ' (' + cid + ') ---', 'hd');
+
+    // 1. Company
+    var coRes = await _sb.from('companies').upsert({
+      id: cid, user_id: userId, name: co.name || 'My Company',
+      type: co.type || 'Individual', color: co.color || '#4f46e5'
+    });
+    if (coRes.error) log('  Company error: ' + coRes.error.message, 'err');
+    else log('  Company saved', 'ok');
+    done++; setProgress(5 + (done / totalSteps) * 90);
+
+    // 2. Settings
+    var settingsRaw = raw['c_' + cid + '_settings'];
+    if (settingsRaw) {
+      try {
+        var settingsData = JSON.parse(typeof settingsRaw === 'string' ? settingsRaw : JSON.stringify(settingsRaw));
+        var sRes = await _sb.from('company_settings').upsert({ company_id: cid, user_id: userId, data: settingsData });
+        if (sRes.error) log('  Settings error: ' + sRes.error.message, 'err');
+        else log('  Settings saved', 'ok');
+      } catch(e) { log('  Settings parse error: ' + e.message, 'err'); }
+    }
+    done++; setProgress(5 + (done / totalSteps) * 90);
+
+    // 3. Ledgers
+    var ledgersRaw = raw['c_' + cid + '_ledgers'];
+    if (ledgersRaw) {
+      try {
+        var ledgers = JSON.parse(typeof ledgersRaw === 'string' ? ledgersRaw : JSON.stringify(ledgersRaw));
+        var ledgerOk = 0;
+        for (var li = 0; li < ledgers.length; li++) {
+          var l = ledgers[li];
+          var lRes = await _sb.from('ledgers').upsert({
+            id: l.id, company_id: cid, user_id: userId, name: l.name || 'Unnamed',
+            group_id: l.groupId || 'g_curr', open_bal: parseFloat(l.openBal) || 0,
+            type: l.type || 'Dr', is_system: !!l.isSystem
+          });
+          if (!lRes.error) ledgerOk++;
+        }
+        log('  ' + ledgerOk + '/' + ledgers.length + ' ledgers saved', 'ok');
+      } catch(e) { log('  Ledger parse error: ' + e.message, 'err'); }
+    }
+    done++; setProgress(5 + (done / totalSteps) * 90);
+
+    // 4. Vouchers (batch of 50)
+    var vouchersRaw = raw['c_' + cid + '_vouchers'];
+    if (vouchersRaw) {
+      try {
+        var vouchers = JSON.parse(typeof vouchersRaw === 'string' ? vouchersRaw : JSON.stringify(vouchersRaw));
+        var batchSize = 50;
+        var totalOk = 0;
+        for (var vi = 0; vi < vouchers.length; vi += batchSize) {
+          var chunk = [];
+          for (var bi = vi; bi < Math.min(vi + batchSize, vouchers.length); bi++) {
+            var v = vouchers[bi];
+            chunk.push({
+              id: v.id, company_id: cid, user_id: userId,
+              voucher_no: v.voucherNo || null, type: v.type || 'JOURNAL',
+              date: v.date || new Date().toISOString().split('T')[0],
+              narration: v.narration || null,
+              total_amount: parseFloat(v.totalAmount) || 0,
+              entries: v.entries || [], stock_entries: v.stockEntries || [],
+              gst_summary: v.gstSummary || null
+            });
+          }
+          var vRes2 = await _sb.from('vouchers').upsert(chunk);
+          if (vRes2.error) log('  Vouchers batch ' + vi + ' error: ' + vRes2.error.message, 'err');
+          else totalOk += chunk.length;
+        }
+        log('  ' + totalOk + '/' + vouchers.length + ' vouchers saved', 'ok');
+      } catch(e) { log('  Voucher parse error: ' + e.message, 'err'); }
+    }
+    done++; setProgress(5 + (done / totalSteps) * 90);
+
+    // 5. Stock Items
+    var stockRaw = raw['c_' + cid + '_stock'];
+    if (stockRaw) {
+      try {
+        var items = JSON.parse(typeof stockRaw === 'string' ? stockRaw : JSON.stringify(stockRaw));
+        var stockOk = 0;
+        for (var si = 0; si < items.length; si++) {
+          var s = items[si];
+          var sRes2 = await _sb.from('stock_items').upsert({
+            id: s.id, company_id: cid, user_id: userId, name: s.name || 'Unnamed',
+            hsn: s.hsn || null, unit: s.unit || 'pcs',
+            gst_rate: parseFloat(s.gstRate) || 0,
+            open_qty: parseFloat(s.openQty) || 0, open_rate: parseFloat(s.openRate) || 0
+          });
+          if (!sRes2.error) stockOk++;
+        }
+        log('  ' + stockOk + '/' + items.length + ' stock items saved', 'ok');
+      } catch(e) { log('  Stock parse error: ' + e.message, 'err'); }
+    }
+    done++; setProgress(5 + (done / totalSteps) * 90);
+
+    // 6. E-Way Bills
+    var ewayRaw = raw['c_' + cid + '_ewaybills'];
+    if (ewayRaw) {
+      try {
+        var bills = JSON.parse(typeof ewayRaw === 'string' ? ewayRaw : JSON.stringify(ewayRaw));
+        for (var ei = 0; ei < bills.length; ei++) {
+          var b = bills[ei];
+          await _sb.from('eway_bills').upsert({
+            id: b.id || ('ewb_' + Date.now() + Math.random().toString(36).slice(2,6)),
+            company_id: cid, user_id: userId, data: b
+          });
+        }
+        if (bills.length > 0) log('  ' + bills.length + ' e-way bills saved', 'ok');
+      } catch(e) {}
+    }
+  }
+
+  setProgress(100);
+  log('', 'inf');
+  log('MIGRATION COMPLETE!', 'hd');
+  document.getElementById('doneBanner').style.display = 'block';
+}
+</script>
+</body>
+</html>

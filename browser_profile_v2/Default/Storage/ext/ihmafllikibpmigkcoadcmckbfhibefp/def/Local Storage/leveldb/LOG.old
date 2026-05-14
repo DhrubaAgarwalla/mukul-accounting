@@ -1,0 +1,4 @@
+2026/04/30-17:15:18.153 25e4 Reusing MANIFEST E:\cash accountng\browser_profile_v2\Default\Storage\ext\ihmafllikibpmigkcoadcmckbfhibefp\def\Local Storage\leveldb/MANIFEST-000001
+2026/04/30-17:15:18.190 25e4 Recovering log #3
+2026/04/30-17:15:18.192 25e4 (ignoring error) E:\cash accountng\browser_profile_v2\Default\Storage\ext\ihmafllikibpmigkcoadcmckbfhibefp\def\Local Storage\leveldb/000003.log: dropping 45 bytes; Corruption: checksum mismatch
+2026/04/30-17:15:18.213 25e4 Reusing old log E:\cash accountng\browser_profile_v2\Default\Storage\ext\ihmafllikibpmigkcoadcmckbfhibefp\def\Local Storage\leveldb/000003.log 

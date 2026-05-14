@@ -1,0 +1,13 @@
+2026/05/14-21:08:05.177 172c Reusing MANIFEST C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\IndexedDB\http_localhost_54321.indexeddb.leveldb/MANIFEST-000001
+2026/05/14-21:08:05.178 172c Recovering log #204
+2026/05/14-21:08:05.179 172c Reusing old log C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\IndexedDB\http_localhost_54321.indexeddb.leveldb/000204.log 
+2026/05/14-21:08:05.191 e60 Level-0 table #208: started
+2026/05/14-21:08:05.193 e60 Level-0 table #208: 63453 bytes OK
+2026/05/14-21:08:05.193 e60 Delete type=0 #204
+2026/05/14-21:08:05.194 e60 Manual compaction at level-0 from '\x00>\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00?\x00\x00\x00' @ 0 : 0; will stop at '\x00>\x00\x00\x05' @ 15994 : 1
+2026/05/14-21:08:05.195 e60 Compacting 1@0 + 1@1 files
+2026/05/14-21:08:05.202 e60 Generated table #209@0: 908 keys, 54501 bytes
+2026/05/14-21:08:05.202 e60 Compacted 1@0 + 1@1 files => 54501 bytes
+2026/05/14-21:08:05.202 e60 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/05/14-21:08:05.203 e60 Delete type=2 #208
+2026/05/14-21:08:05.203 17c4 Manual compaction at level-0 from '\x00>\x00\x00\x05' @ 15994 : 1 .. '\x00?\x00\x00\x00' @ 0 : 0; will stop at (end)

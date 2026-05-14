@@ -1,0 +1,14 @@
+2026/04/29-17:35:43.629 661c Reusing MANIFEST E:\cash accountng\browser_profile_v2\Default\IndexedDB\http_localhost_54322.indexeddb.leveldb/MANIFEST-000001
+2026/04/29-17:35:43.634 661c Recovering log #14
+2026/04/29-17:35:43.635 661c Reusing old log E:\cash accountng\browser_profile_v2\Default\IndexedDB\http_localhost_54322.indexeddb.leveldb/000014.log 
+2026/04/29-17:35:43.637 661c Delete type=2 #12
+2026/04/29-17:35:43.672 661c Level-0 table #19: started
+2026/04/29-17:35:43.685 661c Level-0 table #19: 522 bytes OK
+2026/04/29-17:35:43.690 661c Delete type=0 #14
+2026/04/29-17:35:43.695 661c Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at '\x00\x07\x00\x00\x05' @ 121 : 1
+2026/04/29-17:35:43.695 661c Compacting 1@0 + 1@1 files
+2026/04/29-17:35:43.706 661c Generated table #20@0: 7 keys, 451 bytes
+2026/04/29-17:35:43.706 661c Compacted 1@0 + 1@1 files => 451 bytes
+2026/04/29-17:35:43.709 661c compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/04/29-17:35:43.711 661c Delete type=2 #19
+2026/04/29-17:35:43.716 661c Manual compaction at level-0 from '\x00\x07\x00\x00\x05' @ 121 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)

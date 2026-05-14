@@ -1,0 +1,92 @@
+2026-04-29 11:18:30.094: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 11:18:30.579: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-04-29 11:18:33.467: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-04-29 11:18:33.471: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-04-29 11:18:33.474: [INFO] Primary account changed.
+2026-04-29 11:18:33.474: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-04-29 11:18:33.480: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-04-29 11:18:33.522: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-04-29 11:18:40.313: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.316: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.317: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.319: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.322: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.324: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.326: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.327: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.329: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.332: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.334: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.336: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.338: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.340: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.342: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.344: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.346: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.346: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.347: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.348: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.350: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.352: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.354: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.356: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.358: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.360: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.362: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.364: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.365: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.367: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.368: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.370: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.371: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.373: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.374: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.375: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.377: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.378: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.380: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.382: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.383: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.385: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.387: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.388: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.390: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.391: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:40.393: [INFO] BookmarkNodeAdded, ABU: 0
+2026-04-29 11:18:48.994: [INFO] Sync initialization duration: 15194ms
+2026-04-29 11:30:27.667: [INFO] OnDoneLoading sync enabled: 1
+2026-04-29 11:30:30.613: [INFO] Sync initialization duration: 43ms
+2026-04-29 11:48:53.221: [INFO] OnDoneLoading sync enabled: 1
+2026-04-29 11:48:55.653: [INFO] Sync initialization duration: 42ms
+2026-04-29 11:49:14.824: [INFO] OnDoneLoading sync enabled: 1
+2026-04-29 11:49:17.027: [INFO] Sync initialization duration: 21ms
+2026-04-29 12:20:55.379: [INFO] OnDoneLoading sync enabled: 1
+2026-04-29 12:20:57.982: [INFO] Sync initialization duration: 22ms
+2026-04-29 12:33:25.265: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 12:45:44.052: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 12:46:51.536: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 12:48:39.260: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 12:51:59.738: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 13:00:02.103: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 13:00:25.763: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 13:12:39.928: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 13:16:16.769: [INFO] VisibilityChanged: 0
+2026-04-29 13:16:28.391: [INFO] VisibilityChanged: 0
+2026-04-29 13:53:31.196: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 15:11:03.800: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 15:16:39.277: [INFO] OnDoneLoading sync enabled: 0
+2026-04-29 15:17:21.783: [INFO] VisibilityChanged: 0
+2026-04-30 11:45:16.689: [INFO] OnDoneLoading sync enabled: 0
+2026-04-30 15:55:21.240: [INFO] OnDoneLoading sync enabled: 0
+2026-05-01 05:34:22.689: [INFO] OnDoneLoading sync enabled: 0
+2026-05-01 07:22:25.518: [INFO] OnDoneLoading sync enabled: 0
+2026-05-01 12:49:19.658: [INFO] VisibilityChanged: 0
+2026-05-02 12:50:27.113: [INFO] OnDoneLoading sync enabled: 0
+2026-05-02 14:48:48.686: [INFO] OnDoneLoading sync enabled: 0
+2026-05-04 10:36:53.036: [INFO] OnDoneLoading sync enabled: 0
+2026-05-04 11:06:28.260: [INFO] VisibilityChanged: 0
+2026-05-04 11:21:47.193: [INFO] OnDoneLoading sync enabled: 0
+2026-05-06 13:01:06.078: [INFO] OnDoneLoading sync enabled: 0
+2026-05-07 06:10:47.999: [INFO] OnDoneLoading sync enabled: 0
+2026-05-07 10:16:05.243: [INFO] OnDoneLoading sync enabled: 0
+2026-05-14 15:37:54.275: [INFO] OnDoneLoading sync enabled: 0

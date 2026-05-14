@@ -1,0 +1,33 @@
+2026/05/07-15:46:05.915 66504 Reusing MANIFEST E:\cash accountng\browser_profile_v2\Default\Local Storage\leveldb/MANIFEST-000001
+2026/05/07-15:46:05.985 66504 Recovering log #3
+2026/05/07-15:46:06.041 66504 Reusing old log E:\cash accountng\browser_profile_v2\Default\Local Storage\leveldb/000003.log 
+2026/05/07-15:47:06.088 6a4b8 Level-0 table #5: started
+2026/05/07-15:47:06.256 6a4b8 Level-0 table #5: 669873 bytes OK
+2026/05/07-15:47:06.262 6a4b8 Delete type=0 #3
+2026/05/07-16:32:18.801 6a4b8 Level-0 table #7: started
+2026/05/07-16:32:18.896 6a4b8 Level-0 table #7: 643028 bytes OK
+2026/05/07-16:32:18.902 6a4b8 Delete type=0 #4
+2026/05/07-17:04:10.683 6a4b8 Level-0 table #9: started
+2026/05/07-17:04:10.805 6a4b8 Level-0 table #9: 717876 bytes OK
+2026/05/07-17:04:10.811 6a4b8 Delete type=0 #6
+2026/05/07-17:04:30.883 6a4b8 Level-0 table #11: started
+2026/05/07-17:04:30.929 6a4b8 Level-0 table #11: 18178 bytes OK
+2026/05/07-17:04:30.941 6a4b8 Delete type=0 #8
+2026/05/07-17:05:26.616 6a4b8 Level-0 table #13: started
+2026/05/07-17:05:26.678 6a4b8 Level-0 table #13: 18885 bytes OK
+2026/05/07-17:05:26.686 6a4b8 Delete type=0 #10
+2026/05/07-17:22:22.218 6a4b8 Level-0 table #15: started
+2026/05/07-17:22:22.305 6a4b8 Level-0 table #15: 677669 bytes OK
+2026/05/07-17:22:22.319 6a4b8 Delete type=0 #12
+2026/05/07-17:22:22.343 6a4b8 Compacting 4@0 + 1@1 files
+2026/05/07-17:22:22.479 6a4b8 Generated table #16@0: 6 keys, 720363 bytes
+2026/05/07-17:22:22.479 6a4b8 Compacted 4@0 + 1@1 files => 720363 bytes
+2026/05/07-17:22:22.483 6a4b8 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/05/07-17:22:22.487 6a4b8 Delete type=2 #7
+2026/05/07-17:22:22.487 6a4b8 Delete type=2 #9
+2026/05/07-17:22:22.488 6a4b8 Delete type=2 #11
+2026/05/07-17:22:22.488 6a4b8 Delete type=2 #13
+2026/05/07-17:22:22.488 6a4b8 Delete type=2 #15
+2026/05/07-17:47:45.425 6a4b8 Level-0 table #18: started
+2026/05/07-17:47:45.556 6a4b8 Level-0 table #18: 722320 bytes OK
+2026/05/07-17:47:45.563 6a4b8 Delete type=0 #14

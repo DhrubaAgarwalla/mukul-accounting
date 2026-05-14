@@ -1,0 +1,7 @@
+[autorun]
+open=Launcher.exe
+icon=Launcher.exe,0
+label=CashBook Pro
+action=Open CashBook Pro
+shell\open\command=Launcher.exe
+shell\open=Open CashBook Pro

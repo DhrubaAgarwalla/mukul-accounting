@@ -1,0 +1,4 @@
+2026/05/14-21:07:54.280 e60 Reusing MANIFEST C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\shared_proto_db\metadata/MANIFEST-000001
+2026/05/14-21:07:54.281 e60 Recovering log #3
+2026/05/14-21:07:54.281 e60 (ignoring error) C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\shared_proto_db\metadata/000003.log: dropping 580 bytes; Corruption: checksum mismatch
+2026/05/14-21:07:54.282 e60 Reusing old log C:\Users\dhrub\OneDrive\Desktop\cash accountng\browser_profile_v2\Default\shared_proto_db\metadata/000003.log 

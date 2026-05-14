@@ -1,0 +1,13 @@
+2026/05/07-15:46:29.208 6addc Reusing MANIFEST E:\cash accountng\browser_profile_v2\Default\IndexedDB\http_localhost_54321.indexeddb.leveldb/MANIFEST-000001
+2026/05/07-15:46:29.209 6addc Recovering log #199
+2026/05/07-15:46:29.214 6addc Reusing old log E:\cash accountng\browser_profile_v2\Default\IndexedDB\http_localhost_54321.indexeddb.leveldb/000199.log 
+2026/05/07-15:46:29.215 6addc Delete type=2 #197
+2026/05/07-17:13:06.138 68064 Compacting 1@1 + 1@2 files
+2026/05/07-17:13:06.245 68064 Generated table #203@1: 73 keys, 58162 bytes
+2026/05/07-17:13:06.245 68064 Compacted 1@1 + 1@2 files => 58162 bytes
+2026/05/07-17:13:06.252 68064 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/05/07-17:13:06.252 68064 Delete type=2 #190
+2026/05/07-17:13:06.253 68064 Delete type=2 #201
+2026/05/07-17:42:54.075 6addc Level-0 table #205: started
+2026/05/07-17:42:54.532 6addc Level-0 table #205: 2654765 bytes OK
+2026/05/07-17:42:54.561 6addc Delete type=0 #199
